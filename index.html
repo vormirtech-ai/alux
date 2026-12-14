@@ -9,7 +9,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=La+Belle+Aurore&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Jost:wght@300;400;500&family=La+Belle+Aurore&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <!-- first film frame: preloaded so the hero paints at once -->
+  <link rel="preload" as="image" type="image/webp" href="assets/frames/lg/f_001.webp" media="(min-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/frames/sm/f_001.webp" media="(max-width: 759.98px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home">
@@ -17,142 +20,59 @@
   <div data-header></div>
 
   <main id="main">
-    <!-- ======================= HERO: scroll scene ======================= -->
-    <section class="hero" aria-label="Alaysa Luxe">
-      <div class="scene">
-        <svg class="landscape" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#F8F5F1"/>
-              <stop offset=".5" stop-color="#F9EEEA"/>
-              <stop offset=".7" stop-color="#FBF1EE"/>
-              <stop offset="1" stop-color="#F8F5F1"/>
-            </linearGradient>
-            <linearGradient id="fujiInk" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7E7778"/>
-              <stop offset=".45" stop-color="#ABA4A3"/>
-              <stop offset="1" stop-color="#E6DFDC"/>
-            </linearGradient>
-            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#EEE6E3"/>
-              <stop offset="1" stop-color="#F8F5F1"/>
-            </linearGradient>
-            <linearGradient id="reflectFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
-              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </linearGradient>
-            <mask id="reflectMask"><rect x="0" y="712" width="1600" height="260" fill="url(#reflectFade)"/></mask>
-            <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
-            <filter id="softer" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-            <path id="fujiShape" d="M170 712 C420 650 600 532 702 432 C736 398 754 372 772 360 L800 354 L832 361 C850 372 868 398 900 432 C1002 532 1180 650 1430 712 Z"/>
-          </defs>
+    <!-- ======================= HERO: scroll-scrubbed film ======================= -->
+    <section class="reel" id="reel" aria-label="Alaysa Luxe: Moroccan Nila Face Wash">
+      <div class="reel-stage">
+        <canvas class="reel-canvas" aria-hidden="true"></canvas>
+        <div class="reel-haze" aria-hidden="true"></div>
+        <canvas class="reel-mist" aria-hidden="true"></canvas>
+        <div class="reel-veil" aria-hidden="true"></div>
 
-          <rect width="1600" height="1000" fill="url(#sky)"/>
-          <g id="sun"><circle cx="1068" cy="392" r="58" fill="#E58C7C" opacity=".88"/></g>
+        <!-- 01 Mist -->
+        <div class="ch ch-intro" data-ch="intro">
+          <p class="kicker">Japanese brightening skincare <span>·</span> Sakura 2026</p>
+          <h1 class="sr-only">Alaysa Luxe</h1>
+          <div class="intro-spacer" aria-hidden="true"></div>
+          <p class="intro-tag">Glow <em>through</em> the season.</p>
+          <p class="kicker intro-hint">Wipe the mist <i></i> scroll to step in</p>
+        </div>
 
-          <g transform="translate(800 712) scale(.84) translate(-800 -712)"><g id="fuji">
-            <use href="#fujiShape" fill="url(#fujiInk)"/>
-            <g stroke="#6E6869" stroke-width="1.2" fill="none" opacity=".28" stroke-linecap="round">
-              <path d="M760 430 C740 500 700 560 640 620"/>
-              <path d="M790 440 C786 520 770 590 740 660"/>
-              <path d="M820 436 C832 510 850 580 890 650"/>
-              <path d="M850 428 C880 490 930 540 990 600"/>
-              <path d="M735 425 C700 470 650 520 580 570"/>
-            </g>
-            <path fill="#FFFFFF" d="M702 432 C736 398 754 372 772 360 L800 354 L832 361 C850 372 868 398 900 432 L886 442 L870 428 L856 456 L836 434 L818 470 L800 438 L782 464 L766 436 L748 458 L734 438 L718 450 Z"/>
-          </g></g>
+        <!-- 02 Rise -->
+        <h2 class="ch ch-line" data-ch="line1">Every ritual begins in <em>the mist.</em></h2>
+        <h2 class="ch ch-line" data-ch="line2">Alaysa <em>clears</em> it.</h2>
 
-          <g id="hills">
-            <path d="M0 702 C160 676 300 690 430 684 C560 678 640 700 760 696 C900 690 1020 672 1160 684 C1300 696 1440 676 1600 690 L1600 730 L0 730 Z" fill="#D8D0CD" opacity=".7"/>
-            <path d="M0 716 C220 700 360 714 520 708 C700 702 860 718 1040 712 C1240 706 1400 718 1600 708 L1600 730 L0 730 Z" fill="#C9C0BD" opacity=".55"/>
-          </g>
+        <!-- 03 Bloom -->
+        <blockquote class="ch ch-quote" data-ch="quote">
+          <span class="kicker">03 — Bloom</span>
+          <p>&ldquo;where the petals <em>fall slow.</em>&rdquo;</p>
+        </blockquote>
+        <div class="ch ch-product" data-ch="product">
+          <span class="kicker">Moroccan Nila · 100 ml</span>
+          <h2>Cleanse.<br><span>Refresh.</span><br><em>Brighten.</em></h2>
+          <p><span>Gentle enough for every day.</span> <a href="product.html?id=moroccan-nila-face-wash">Meet the face wash <b aria-hidden="true">&rarr;</b></a></p>
+        </div>
 
-          <g id="lake">
-            <rect x="0" y="712" width="1600" height="288" fill="url(#water)"/>
-            <g mask="url(#reflectMask)" opacity=".18"><use href="#fujiShape" fill="#8A8384" transform="translate(0 1424) scale(1 -1) translate(800 712) scale(.84) translate(-800 -712)"/></g>
-            <g stroke="#CFC5C1" stroke-width="1.2" stroke-linecap="round" opacity=".8">
-              <line x1="560" y1="770" x2="660" y2="770"/><line x1="900" y1="790" x2="1040" y2="790"/>
-              <line x1="700" y1="820" x2="770" y2="820"/><line x1="1120" y1="760" x2="1190" y2="760"/>
-              <line x1="420" y1="850" x2="520" y2="850"/><line x1="980" y1="868" x2="1060" y2="868"/>
-            </g>
-          </g>
+        <!-- 04 Glow -->
+        <div class="ch ch-cta" data-ch="cta">
+          <span class="kicker">Alaysa Luxe <span>·</span> Japanese brightening skincare</span>
+          <h2>Step <em>into</em> it.</h2>
+          <div class="cta-row">
+            <a class="pill pill-dark" href="shop.html">Shop the collection</a>
+            <a class="pill pill-ghost" href="#ritual">See the ritual</a>
+          </div>
+        </div>
 
-          <g id="pos-torii"><g id="torii" fill="#2B2524">
-            <path d="M232 604 C280 612 400 612 448 604 L452 590 C400 598 280 598 228 590 Z"/>
-            <rect x="244" y="612" width="192" height="9" rx="1"/>
-            <rect x="252" y="644" width="176" height="7"/>
-            <rect x="335" y="621" width="10" height="23"/>
-            <path d="M270 612 L282 612 L285 752 L266 752 Z"/>
-            <path d="M398 612 L410 612 L414 752 L395 752 Z"/>
-            <g opacity=".14" transform="translate(0 1504) scale(1 -1)">
-              <path d="M270 612 L282 612 L285 752 L266 752 Z"/><path d="M398 612 L410 612 L414 752 L395 752 Z"/>
-              <rect x="252" y="644" width="176" height="7"/>
-            </g>
-          </g></g>
-
-          <g id="mist-a" filter="url(#soft)" fill="#FFFFFF" opacity=".85">
-            <ellipse cx="520" cy="690" rx="420" ry="26"/>
-            <ellipse cx="1240" cy="676" rx="360" ry="22"/>
-          </g>
-          <g id="mist-b" filter="url(#soft)" fill="#FFFFFF" opacity=".7">
-            <ellipse cx="860" cy="560" rx="300" ry="18"/>
-            <ellipse cx="300" cy="740" rx="320" ry="20"/>
-          </g>
-
-          <g id="pos-left"><g id="branch-left">
-            <g stroke="#3D302C" fill="none" stroke-linecap="round">
-              <path class="bough" stroke-width="11" d="M-40 60 C80 92 190 96 300 140 C380 172 440 176 540 166"/>
-              <path class="bough" stroke-width="5" d="M190 98 C230 56 280 36 350 26"/>
-              <path class="bough" stroke-width="4" d="M300 140 C320 196 312 236 350 286"/>
-              <path class="bough" stroke-width="3" d="M430 170 C470 206 520 214 580 230"/>
-              <path class="bough" stroke-width="5" d="M70 84 C90 150 70 200 104 262"/>
-            </g>
-            <g class="blooms"></g>
-          </g>
-          </g>
-          <g id="pos-right"><g id="branch-right" transform="translate(1600 0) scale(-1 1)">
-            <g stroke="#3D302C" fill="none" stroke-linecap="round">
-              <path class="bough" stroke-width="11" d="M-40 20 C100 40 170 70 260 110 C340 146 400 140 470 120"/>
-              <path class="bough" stroke-width="5" d="M150 58 C170 120 160 170 200 220"/>
-              <path class="bough" stroke-width="4" d="M330 136 C360 180 410 190 460 214"/>
-              <path class="bough" stroke-width="3" d="M260 110 C300 70 350 60 400 54"/>
-            </g>
-            <g class="blooms"></g>
-          </g></g>
-        </svg>
-      </div>
-
-      <div class="hero-kana jp tate" lang="ja">桜の輝き<span class="seal" aria-hidden="true"></span></div>
-
-      <div class="hero-mark">
-        <svg class="mono" viewBox="6 6 90 84" role="img" aria-label="AL monogram">
-          <path class="m" pathLength="1" d="M37 13 L42.6 13 L64.4 85 L56 85 Z"/>
-          <path class="m" pathLength="1" d="M37 13 L38.7 13 L15.2 85 L13.6 85 Z"/>
-          <path class="m" pathLength="1" d="M22.4 59.4 L49.2 59.4 L49.6 60.8 L22 60.8 Z"/>
-          <path class="m" pathLength="1" d="M8.6 84.4 L20.4 84.4 L20.4 85.8 L8.6 85.8 Z"/>
-          <path class="m" pathLength="1" d="M50.6 84.4 L64.4 84.4 L64.4 85.8 L50.6 85.8 Z"/>
-          <path class="m" pathLength="1" d="M63 36.6 L64.7 36.6 L64.7 85 L63 85 Z"/>
-          <path class="m" pathLength="1" d="M59.6 36 L68 36 L68 37.3 L59.6 37.3 Z"/>
-          <path class="m" pathLength="1" d="M63 81.2 L88.4 81.2 C90 79.4 90.8 77 91 73.6 L92 73.6 L91.4 85.8 L63 85.8 Z"/>
-          <path class="m spark" pathLength="1" d="M76 18.5 Q76.9 26.2 84.5 27.2 Q76.9 28.2 76 35.9 Q75.1 28.2 67.5 27.2 Q75.1 26.2 76 18.5 Z"/>
-        </svg>
-        <h1 class="wordmark">Alaysa Luxe</h1>
-        <hr class="rule">
-        <p class="tag">Japanese brightening skincare</p>
-      </div>
-
-      <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
-
-      <!-- revealed while scrolling -->
-      <div class="window-copy left">
-        <h2>Small steps, big glow.</h2>
-        <p>Four quiet essentials, made with sakura and natural extracts for skin that looks clear, even and bright.</p>
-      </div>
-      <div class="marumado"><img src="assets/img/collection-a.jpg" alt="The Alaysa Luxe collection: face wash, brightening serum and brightening cream with their gold-edged cartons" width="1181" height="620"></div>
-      <svg class="marumado-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" pathLength="1"/></svg>
-      <div class="window-copy right">
-        <p class="script">Pure care,<br>real results</p>
-        <a class="btn btn-solid" href="shop.html">Shop the collection</a>
+        <div class="reel-hud" aria-hidden="true">
+          <ol class="hud-ch">
+            <li data-hud="0"><b>01</b> Mist</li>
+            <li data-hud="1"><b>02</b> Rise</li>
+            <li data-hud="2"><b>03</b> Bloom</li>
+            <li data-hud="3"><b>04</b> Glow</li>
+          </ol>
+          <span class="hud-line"><i></i></span>
+          <span class="hud-count"><span data-frame>001</span> / <span data-total>168</span></span>
+          <span class="hud-load" data-load>Loading 0%</span>
+        </div>
       </div>
     </section>
 
@@ -253,9 +173,11 @@
 
   <script src="js/products.js"></script>
   <script src="js/layout.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
   <script src="js/shop.js"></script>
+  <script src="js/reel.js"></script>
   <script src="js/home.js"></script>
 </body>
 </html>

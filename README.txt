@@ -6,8 +6,9 @@ serve the folder from a web host or a local server, e.g.:
     python -m http.server 8000      then visit http://localhost:8000
 
 PAGES
-  index.html     Home: scroll-animated Japanese scene (Mount Fuji, sakura, torii),
-                 brand story, 3-step ritual (horizontal scroll), sakura soap feature,
+  index.html     Home: scroll-scrubbed brand film (first 7 s of the face-wash video,
+                 168 WebP frames on a canvas) with a misty wordmark, chapter captions
+                 and a "Step into it" call to action; then brand story, 3-step ritual (horizontal scroll), sakura soap feature,
                  full collection, gift section
   shop.html      All products with filters (Face / Soap / Sets & gifts)
   product.html   Product detail (product.html?id=brightening-serum etc.)
@@ -19,7 +20,12 @@ EDIT PRODUCTS & PRICES
 FILES
   css/style.css   all styling (colours and fonts are at the top as variables)
   js/layout.js    header, footer, bag drawer, cart (saved in the browser), falling petals
-  js/home.js      scroll animations (GSAP + ScrollTrigger, loaded from cdnjs)
+  js/reel.js      hero film: frame preloading, canvas drawing, mist, captions, HUD,
+                  smooth scrolling (Lenis)
+  js/home.js      other scroll animations (GSAP + ScrollTrigger)
+  js/vendor       GSAP, ScrollTrigger and Lenis, served locally
+  assets/frames   hero film frames: lg = 1600x900 (desktop), sm = 1024x576 (phones,
+                  slow connections). Chapter timings are in CH / frameAt in js/reel.js.
   js/shop.js      product cards, shop, product and checkout pages
   assets/img      product photos cropped from the brand imagery
   assets/favicon.svg  AL monogram
@@ -31,4 +37,6 @@ FONTS (Google Fonts)
 GOING LIVE
   - Connect checkout.html to a payment provider (Razorpay, Shopify, Stripe...).
   - Replace hello@alaysaluxe.com in js/layout.js with your real email.
-  - Internet is needed for fonts and the animation library.
+  - Internet is needed for the Google Fonts; scripts are self-hosted.
+  - Hosting: every push to main deploys to GitHub Pages
+    (.github/workflows/jekyll-gh-pages.yml).

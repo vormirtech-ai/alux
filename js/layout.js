@@ -223,7 +223,9 @@
 
   /* Header state on scroll */
   const hdr = document.querySelector(".site-header");
-  const onScroll = () => hdr && hdr.classList.toggle("is-solid", window.scrollY > (home ? window.innerHeight * 0.6 : 10));
+  const reelEl = document.querySelector(".reel");
+  const solidAt = () => (reelEl ? reelEl.offsetTop + reelEl.offsetHeight - window.innerHeight * 1.05 : home ? window.innerHeight * 0.6 : 10);
+  const onScroll = () => hdr && hdr.classList.toggle("is-solid", window.scrollY > solidAt());
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
