@@ -24,8 +24,9 @@ FILES
                   smooth scrolling (Lenis)
   js/home.js      other scroll animations (GSAP + ScrollTrigger)
   js/vendor       GSAP, ScrollTrigger and Lenis, served locally
-  assets/frames   hero film frames: lg = 1600x900 (desktop), sm = 1024x576 (phones,
-                  slow connections). Chapter timings are in CH / frameAt in js/reel.js.
+  assets/frames   hero film frames: lg = 1600x900 (desktop), sm = 1024x576 (small or
+                  slow screens), pt = 608x1080 (portrait phones: the centre of the film
+                  at native size). Chapter timings are in CH / frameAt in js/reel.js.
   js/shop.js      product cards, shop, product and checkout pages
   assets/img      product photos cropped from the brand imagery
   assets/favicon.svg  AL monogram

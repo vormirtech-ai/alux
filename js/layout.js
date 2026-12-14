@@ -231,19 +231,43 @@
 
   render();
 
-  /* ---------- Falling sakura petals ---------- */
+  /* ---------- Falling sakura petals ----------
+     One petal is painted once to a small sprite; each frame only blits it,
+     so the overlay stays cheap on phones. */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv = document.querySelector(".petals");
-  if (!reduce && cv.getContext) {
+  if (!reduce && cv && cv.getContext) {
     const ctx = cv.getContext("2d");
-    let W, H, dpr;
-    const N = home ? 26 : 12;
-    const petals = [];
+    const mobile = Math.min(innerWidth, innerHeight) < 700;
+    const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    const N = home ? (mobile ? 14 : 24) : (mobile ? 6 : 10);
+    let W, H;
     const size = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+      const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+      if (w === W && Math.abs(h - H) < 160 * dpr) return; /* ignore the mobile address bar */
+      W = cv.width = w; H = cv.height = h;
     };
-    size(); addEventListener("resize", size);
+    size(); addEventListener("resize", size, { passive: true });
+
+    /* sprite */
+    const S = Math.round(32 * dpr);
+    const sp = document.createElement("canvas");
+    sp.width = sp.height = S;
+    const sc = sp.getContext("2d");
+    const g = sc.createLinearGradient(0, 0, 0, S);
+    g.addColorStop(0, "#FFF3F4"); g.addColorStop(1, "#EFB1BC");
+    sc.fillStyle = g;
+    sc.translate(S / 2, S / 2);
+    const s = S * 0.46;
+    sc.beginPath();
+    sc.moveTo(0, s);
+    sc.bezierCurveTo(-s * 0.9, s * 0.3, -s * 0.7, -s * 0.8, -s * 0.15, -s);
+    sc.lineTo(0, -s * 0.78);
+    sc.lineTo(s * 0.15, -s);
+    sc.bezierCurveTo(s * 0.7, -s * 0.8, s * 0.9, s * 0.3, 0, s);
+    sc.fill();
+
+    const petals = [];
     const spawn = (p, top) => Object.assign(p, {
       x: Math.random() * W, y: top ? -20 * dpr : Math.random() * H,
       s: (5 + Math.random() * 7) * dpr, vy: (0.35 + Math.random() * 0.6) * dpr,
@@ -251,33 +275,23 @@
       vr: (Math.random() - 0.5) * 0.03, flip: Math.random() * 6.28, a: 0.55 + Math.random() * 0.4
     });
     for (let i = 0; i < N; i++) petals.push(spawn({}, false));
-    const draw = (p) => {
-      ctx.save();
-      ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.abs(Math.cos(p.flip)) * 0.7 + 0.3);
-      ctx.globalAlpha = p.a;
-      const g = ctx.createLinearGradient(0, -p.s, 0, p.s);
-      g.addColorStop(0, "#FFF3F4"); g.addColorStop(1, "#EFB1BC");
-      ctx.fillStyle = g;
-      const s = p.s;
-      ctx.beginPath();
-      ctx.moveTo(0, s);
-      ctx.bezierCurveTo(-s * 0.9, s * 0.3, -s * 0.7, -s * 0.8, -s * 0.15, -s);
-      ctx.lineTo(0, -s * 0.78);
-      ctx.lineTo(s * 0.15, -s);
-      ctx.bezierCurveTo(s * 0.7, -s * 0.8, s * 0.9, s * 0.3, 0, s);
-      ctx.fill();
-      ctx.restore();
-    };
-    let run = true;
-    document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) requestAnimationFrame(tick); });
-    function tick() {
+    let run = !document.hidden, last = 0;
+    document.addEventListener("visibilitychange", () => { const was = run; run = !document.hidden; if (run && !was) requestAnimationFrame(tick); });
+    function tick(t) {
       if (!run) return;
+      const k = last ? Math.min(3, (t - last) / 16.7) : 1; /* same speed at 60 or 120 Hz */
+      last = t;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W, H);
       for (const p of petals) {
-        p.sway += 0.012; p.flip += 0.02; p.r += p.vr;
-        p.y += p.vy; p.x += Math.sin(p.sway) * p.sw * dpr * 0.6 + 0.25 * dpr;
+        p.sway += 0.012 * k; p.flip += 0.02 * k; p.r += p.vr * k;
+        p.y += p.vy * k; p.x += (Math.sin(p.sway) * p.sw * dpr * 0.6 + 0.25 * dpr) * k;
         if (p.y > H + 30 || p.x > W + 30) spawn(p, true);
-        draw(p);
+        const sy = Math.abs(Math.cos(p.flip)) * 0.7 + 0.3;
+        const c = Math.cos(p.r), sn = Math.sin(p.r), q = (p.s * 2.2) / S;
+        ctx.globalAlpha = p.a;
+        ctx.setTransform(c * q, sn * q, -sn * sy * q, c * sy * q, p.x, p.y);
+        ctx.drawImage(sp, -S / 2, -S / 2);
       }
       requestAnimationFrame(tick);
     }
