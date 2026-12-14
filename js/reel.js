@@ -30,7 +30,15 @@
   const hudFrame = reel.querySelector("[data-frame]");
   const hudLoad = reel.querySelector("[data-load]");
   reel.querySelector("[data-total]").textContent = TOTAL;
-  stage.style.backgroundImage = `url(${src(0)})`;
+  /* Layout essentials are set here too, so the film can never render at raw pixel
+     size even if a browser serves an outdated stylesheet from cache. */
+  Object.assign(stage.style, {
+    position: "sticky", top: "0", height: "100vh", overflow: "hidden",
+    backgroundImage: `url(${src(0)})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"
+  });
+  if (CSS.supports && CSS.supports("height", "100svh")) stage.style.height = "100svh";
+  if (!reel.style.height && parseFloat(getComputedStyle(reel).height) < innerHeight * 3) reel.style.height = innerWidth < 861 ? "680vh" : "760vh";
+  for (const c of [cv, mist]) Object.assign(c.style, { position: "absolute", inset: "0", left: "0", top: "0", width: "100%", height: "100%", display: "block" });
 
   /* ---------- Preload: first frame, then every 16th, 8th, 4th, 2nd, rest ---------- */
   const frames = new Array(TOTAL);
@@ -75,8 +83,12 @@
 
   /* ---------- Sizing ---------- */
   let W = 0, H = 0;
+  let lastW = 0, lastH = 0;
   const size = () => {
     const r = stage.getBoundingClientRect();
+    /* skip the resizes a phone fires when its address bar slides in and out */
+    if (Math.abs(r.width - lastW) < 1 && Math.abs(r.height - lastH) < 1) return;
+    lastW = r.width; lastH = r.height;
     const k = Math.min(dpr, Math.sqrt(4200000 / Math.max(1, r.width * r.height)));
     W = cv.width = mist.width = Math.round(r.width * k);
     H = cv.height = mist.height = Math.round(r.height * k);
